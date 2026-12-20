@@ -1,8 +1,8 @@
 diff --git a/eval.c b/eval.c
-index 39f25990..df7740d6 100644
+index 871c1c08..4c2b3643 100644
 --- a/eval.c
 +++ b/eval.c
-@@ -737,7 +737,9 @@ EvalInitialise(char *szWeights, char *szWeightsBinary, int fNoBearoff, void (*pf
+@@ -741,7 +741,9 @@ EvalInitialise(char *szWeights, char *szWeightsBinary, int fNoBearoff, void (*pf
  
  /* Calculates inputs for any contact position, for one player only. */
  
@@ -13,7 +13,7 @@ index 39f25990..df7740d6 100644
  CalculateHalfInputs(const unsigned int anBoard[25], const unsigned int anBoardOpp[25], float afInput[])
  {
      int i, j, k, l, nOppBack, n, aHit[39], nBoard;
-@@ -1474,7 +1476,8 @@ CalculateRaceInputs(const TanBoard anBoard, float inputs[])
+@@ -1478,7 +1480,8 @@ CalculateRaceInputs(const TanBoard anBoard, float inputs[])
  
  /* baseInputs() is now in lib/inputs.c */
  

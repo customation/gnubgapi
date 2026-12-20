@@ -61,48 +61,43 @@ int fAnalysisRunning = FALSE;
 int nAutoSaveTime = 0;
 matchstate ms;
 rngcontext *rngctxRollout = NULL;
+/* Every field is named: this struct is initialised by name, never by position, so a
+ * gnubg bump that reorders or inserts a rolloutcontext field cannot silently
+ * mis-assign these defaults. */
+#define GNUBGAPI_EVAL_2PLY { .fCubeful = TRUE, .nPlies = 2, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f }
+#define GNUBGAPI_EVAL_0PLY { .fCubeful = TRUE, .nPlies = 0, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f }
 rolloutcontext rcRollout = {
-    {
-     { .fCubeful = TRUE, .nPlies = 2, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f },
-     { .fCubeful = TRUE, .nPlies = 2, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f }
-    },
-    {
-     { .fCubeful = TRUE, .nPlies = 0, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f },
-     { .fCubeful = TRUE, .nPlies = 0, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f }
-    },
-    {
-     { .fCubeful = TRUE, .nPlies = 2, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f },
-     { .fCubeful = TRUE, .nPlies = 2, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f }
-    },
-    {
-     { .fCubeful = TRUE, .nPlies = 0, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f },
-     { .fCubeful = TRUE, .nPlies = 0, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f }
-    },
-    { .fCubeful = TRUE, .nPlies = 2, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f },
-    { .fCubeful = TRUE, .nPlies = 2, .fUsePrune = TRUE, .fDeterministic = TRUE, .rNoise = 0.0f },
-    { MOVEFILTER_NORMAL, MOVEFILTER_NORMAL },
-    { MOVEFILTER_NORMAL, MOVEFILTER_NORMAL },
-    TRUE,       /* cubeful */
-    TRUE,       /* variance reduction */
-    FALSE,      /* initial */
-    TRUE,       /* rotate */
-    TRUE,       /* truncBearoff2 */
-    TRUE,       /* truncBearoffOS */
-    FALSE,      /* lateEvals */
-    FALSE,      /* doTruncate */
-    FALSE,      /* stopOnSTD */
-    FALSE,      /* stopOnJsd */
-    FALSE,      /* stopMoveOnJsd */
-    10,         /* nTruncate */
-    1296,       /* nTrials */
-    5,          /* nLate */
-    RNG_MERSENNE,
-    0,          /* seed */
-    324,        /* minimumGames */
-    0.01f,      /* rStdLimit */
-    324,        /* minimumJsdGames */
-    2.33f,      /* rJsdLimit */
-    0, 0.0, 0   /* nGamesDone, rStoppedOnJSD, nSkip */
+    .aecCube = { GNUBGAPI_EVAL_2PLY, GNUBGAPI_EVAL_2PLY },
+    .aecChequer = { GNUBGAPI_EVAL_0PLY, GNUBGAPI_EVAL_0PLY },
+    .aecCubeLate = { GNUBGAPI_EVAL_2PLY, GNUBGAPI_EVAL_2PLY },
+    .aecChequerLate = { GNUBGAPI_EVAL_0PLY, GNUBGAPI_EVAL_0PLY },
+    .aecCubeTrunc = GNUBGAPI_EVAL_2PLY,
+    .aecChequerTrunc = GNUBGAPI_EVAL_2PLY,
+    .aaamfChequer = { MOVEFILTER_NORMAL, MOVEFILTER_NORMAL },
+    .aaamfLate = { MOVEFILTER_NORMAL, MOVEFILTER_NORMAL },
+    .fCubeful = TRUE,
+    .fVarRedn = TRUE,
+    .fInitial = FALSE,
+    .fRotate = TRUE,
+    .fTruncBearoff2 = TRUE,
+    .fTruncBearoffOS = TRUE,
+    .fLateEvals = FALSE,
+    .fDoTruncate = FALSE,
+    .fStopOnSTD = FALSE,
+    .fStopOnJsd = FALSE,
+    .fStopMoveOnJsd = FALSE,
+    .nTruncate = 10,
+    .nTrials = 1296,
+    .nLate = 5,
+    .rngRollout = RNG_MERSENNE,
+    .nSeed = 0,
+    .nMinimumGames = 324,
+    .rStdLimit = 0.01f,
+    .nMinimumJsdGames = 324,
+    .rJsdLimit = 2.33f,
+    .nGamesDone = 0,
+    .rStoppedOnJSD = 0.0f,
+    .nSkip = 0
 };
 
 /* msBoard() is a function in gnubg — returns the board from the global matchstate */

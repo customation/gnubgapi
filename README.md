@@ -1,8 +1,9 @@
 GammonBase.GnuBgApi
 ===================
 
-P/Invoke bindings for the `gnubgapi` native library built from the
-`customation/gnubg` fork.
+P/Invoke bindings for the `gnubgapi` native library, built from upstream GNU
+Backgammon (the `native/gnubg` submodule, pinned to a commit of
+https://git.savannah.gnu.org/git/gnubg.git).
 
 Usage (C#)
 ----------
