@@ -23,7 +23,14 @@ jobs:
           - os: windows-latest
             rid: win-x64
             output-name: libgnubgapi.dll
-          - os: ubuntu-latest
+          # A named Ubuntu release, never ubuntu-latest. The machine that links
+          # the library decides which glibc it needs, so a label that moves
+          # moves every user's minimum system with it: v0.1.9 was linked on a
+          # newer ubuntu-latest and needed glibc 2.43, which the .NET container
+          # the evaluation service runs in does not have. Moving this row is a
+          # decision to drop older systems, and native/check-glibc-floor.sh
+          # holds the number that decision changes.
+          - os: ubuntu-24.04
             rid: linux-x64
             output-name: libgnubgapi.so
           # arm64, built natively on GitHub's ARM runners — free here because
@@ -115,6 +122,10 @@ jobs:
         run: |
           cd native
           GNUBGAPI_TARGET=${{ matrix.rid }} ./build.sh "$(pwd)/_out"
+
+      - name: Check the glibc floor (Linux)
+        if: runner.os == 'Linux'
+        run: bash native/check-glibc-floor.sh native/_out/${{ matrix.output-name }}
 
       # --- macOS ---
       # The same set the Linux job installs from apt, by Homebrew's names.

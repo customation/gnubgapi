@@ -25,7 +25,10 @@ env:
 
 jobs:
   pack-and-push:
-    runs-on: ubuntu-latest
+    # Ubuntu 24.04 by name: it is the oldest Linux the package supports (see
+    # native/check-glibc-floor.sh), so the tests below load the library on the
+    # system most likely to refuse it.
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       packages: write
@@ -51,6 +54,29 @@ jobs:
             echo "::error::No native binaries found in runtimes/"
             exit 1
           fi
+
+      - name: Check the glibc floor
+        run: bash native/check-glibc-floor.sh runtimes/linux-*/native/libgnubgapi.so
+
+      # Nothing else runs the committed library before it is published: the
+      # native build tests its own output, but what ships is whatever is in
+      # runtimes/. The tests skip themselves when the weights are not
+      # configured, so the paths are checked first; a skipped run would pass.
+      - name: Test the committed linux-x64 library
+        env:
+          GNUBG_WEIGHTS: ${{ github.workspace }}/data/gnubg.weights
+          GNUBG_WEIGHTS_BIN: ${{ github.workspace }}/data/gnubg.wd
+          GNUBG_DATA_DIR: ${{ github.workspace }}/data
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libglib2.0-0
+          for required in "$GNUBG_WEIGHTS" "$GNUBG_WEIGHTS_BIN"; do
+            if [ ! -f "$required" ]; then
+              echo "::error::$required is missing, so every test would skip"
+              exit 1
+            fi
+          done
+          dotnet test src/GammonBase.GnuBgApi.Tests/GammonBase.GnuBgApi.Tests.csproj -c $CONFIGURATION
 
       - name: Compute version
         run: |

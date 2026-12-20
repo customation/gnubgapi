@@ -144,10 +144,10 @@ public sealed class GnubgApiContextTests : IClassFixture<GnubgFixture>
     // ── Error handling ──────────────────────────────────────────────
 
     [Fact]
-    public void EvaluatePosition_NullPositionId_ThrowsArgumentException()
+    public void EvaluatePosition_NullPositionId_ThrowsArgumentNullException()
     {
         var ctx = GetContext();
-        Assert.Throws<ArgumentException>(() => ctx.EvaluatePosition(null!, GnubgApiContext.DefaultMoneyMatchId));
+        Assert.Throws<ArgumentNullException>(() => ctx.EvaluatePosition(null!, GnubgApiContext.DefaultMoneyMatchId));
     }
 
     [Fact]
@@ -172,10 +172,10 @@ public sealed class GnubgApiContextTests : IClassFixture<GnubgFixture>
     }
 
     [Fact]
-    public void EvaluatePosition_NullMatchId_ThrowsArgumentException()
+    public void EvaluatePosition_NullMatchId_ThrowsArgumentNullException()
     {
         var ctx = GetContext();
-        Assert.Throws<ArgumentException>(() => ctx.EvaluatePosition("4HPwATDgc/ABMA", null!));
+        Assert.Throws<ArgumentNullException>(() => ctx.EvaluatePosition("4HPwATDgc/ABMA", null!));
     }
 
     [Fact]
@@ -311,10 +311,10 @@ public sealed class GnubgApiContextTests : IClassFixture<GnubgFixture>
     }
 
     [Fact]
-    public void EvaluatePositionFull_NullPositionId_ThrowsArgumentException()
+    public void EvaluatePositionFull_NullPositionId_ThrowsArgumentNullException()
     {
         var ctx = GetContext();
-        Assert.Throws<ArgumentException>(() => ctx.EvaluatePositionFull(null!, GnubgApiContext.DefaultMoneyMatchId));
+        Assert.Throws<ArgumentNullException>(() => ctx.EvaluatePositionFull(null!, GnubgApiContext.DefaultMoneyMatchId));
     }
 
     // ── Rollout tests ────────────────────────────────────────────────
@@ -432,10 +432,10 @@ public sealed class GnubgApiContextTests : IClassFixture<GnubgFixture>
     }
 
     [Fact]
-    public void RolloutPosition_NullPositionId_ThrowsArgumentException()
+    public void RolloutPosition_NullPositionId_ThrowsArgumentNullException()
     {
         var ctx = GetContext();
-        Assert.Throws<ArgumentException>(() => ctx.RolloutPosition(null!, GnubgApiContext.DefaultMoneyMatchId));
+        Assert.Throws<ArgumentNullException>(() => ctx.RolloutPosition(null!, GnubgApiContext.DefaultMoneyMatchId));
     }
 
     [Fact]
@@ -494,17 +494,17 @@ public sealed class GnubgApiContextTests : IClassFixture<GnubgFixture>
     }
 
     [Fact]
-    public void EvaluateCubeDecision_NullPositionId_ThrowsArgumentException()
+    public void EvaluateCubeDecision_NullPositionId_ThrowsArgumentNullException()
     {
         var ctx = GetContext();
-        Assert.Throws<ArgumentException>(() => ctx.EvaluateCubeDecision(null!, GnubgApiContext.DefaultMoneyMatchId));
+        Assert.Throws<ArgumentNullException>(() => ctx.EvaluateCubeDecision(null!, GnubgApiContext.DefaultMoneyMatchId));
     }
 
     [Fact]
-    public void EvaluateCubeDecision_NullMatchId_ThrowsArgumentException()
+    public void EvaluateCubeDecision_NullMatchId_ThrowsArgumentNullException()
     {
         var ctx = GetContext();
-        Assert.Throws<ArgumentException>(() => ctx.EvaluateCubeDecision("4HPwATDgc/ABMA", null!));
+        Assert.Throws<ArgumentNullException>(() => ctx.EvaluateCubeDecision("4HPwATDgc/ABMA", null!));
     }
 
     [Fact]
