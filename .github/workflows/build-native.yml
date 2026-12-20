@@ -137,7 +137,28 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: 1
           HOMEBREW_NO_INSTALL_CLEANUP: 1
         run: |
-          brew install glib gmp pkg-config autoconf automake libtool gettext bison flex
+          # Homebrew no longer builds bottles for Intel macOS (its Tier 3), so on
+          # macos-15-intel most of these and their build dependencies compile
+          # from source: about 50 minutes where a bottle took seconds. One of
+          # glib's build-only dependencies, python, then fails its `brew link`
+          # step because the runner image already has a framework Python at the
+          # same paths, and `brew install` exits non-zero although every formula
+          # was built and installed (run 50674113143 failed exactly so). Nothing
+          # in this build needs that python on PATH.
+          #
+          # So brew's exit code is not what decides here. What decides is
+          # whether each formula this build uses is installed, checked one by
+          # one, and a missing one fails the job by name.
+          FORMULAE="glib gmp pkgconf autoconf automake libtool gettext bison flex"
+          if ! brew install $FORMULAE; then
+            echo "::warning::brew install exited non-zero; checking that every required formula is installed"
+          fi
+          for formula in $FORMULAE; do
+            brew list --versions "$formula" || {
+              echo "::error::$formula is not installed"
+              exit 1
+            }
+          done
 
       - name: Build (macOS)
         if: runner.os == 'macOS'
