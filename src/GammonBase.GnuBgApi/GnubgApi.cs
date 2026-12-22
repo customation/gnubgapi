@@ -20,7 +20,11 @@ public sealed class GnubgApiContext : SafeHandleZeroOrMinusOneIsInvalid
 {
     /// <summary>
     /// gnubg's canonical money-game match-id encoding: cube=1, centred,
-    /// no Jacoby, no beavers, nMatchTo=0, no scores, no dice, not Crawford.
+    /// Jacoby rule ON, nMatchTo=0, no scores, no dice, not Crawford.
+    /// The match id stores Jacoby inverted (bit 66 set means OFF), so this
+    /// all-zero tail is gnubg's own default, a money game WITH the Jacoby
+    /// rule; the same game without it is "cAkAAAAAAAAE". Beavers are not in
+    /// a match id at all, and this library evaluates without them.
     /// Use this when evaluating a money position with default rules; for
     /// non-default money rules build a match-id explicitly.
     /// </summary>
