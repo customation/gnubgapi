@@ -60,9 +60,8 @@ if [ -z "$TARGET" ]; then
         # to match another.
         Darwin)
             case "$(uname -m)" in
-                x86_64) TARGET="osx-x64" ;;
                 arm64)  TARGET="osx-arm64" ;;
-                *) echo "ERROR: unrecognised macOS machine $(uname -m); set GNUBGAPI_TARGET" >&2; exit 1 ;;
+                *) echo "ERROR: macOS is built for Apple Silicon only, not $(uname -m)" >&2; exit 1 ;;
             esac
             ;;
         *) echo "ERROR: unrecognised host $(uname -s); set GNUBGAPI_TARGET" >&2; exit 1 ;;
@@ -78,7 +77,7 @@ fi
 case "$TARGET" in
     linux-x64|linux-arm64) OUT_NAME="libgnubgapi.so";    TARGET_OS="linux" ;;
     win-x64)               OUT_NAME="libgnubgapi.dll";   TARGET_OS="windows" ;;
-    osx-x64|osx-arm64)     OUT_NAME="libgnubgapi.dylib"; TARGET_OS="macos" ;;
+    osx-arm64)             OUT_NAME="libgnubgapi.dylib"; TARGET_OS="macos" ;;
     *) echo "ERROR: unsupported target '$TARGET'" >&2; exit 1 ;;
 esac
 

@@ -13,9 +13,8 @@ $runtimesDir = Join-Path (Split-Path -Parent $MyInvocation.MyCommand.Path) 'runt
 
 # Asset is what the release publishes; File is what the runtime folder must
 # contain. They differ because linux-x64 and linux-arm64 both build a file
-# called libgnubgapi.so — and osx-arm64 and osx-x64 both build
-# libgnubgapi.dylib — while a release cannot hold two assets under one name, so
-# the RID is in the asset name and stripped back off here.
+# called libgnubgapi.so, while a release cannot hold two assets under one name,
+# so the RID is in the asset name and stripped back off here.
 $targets = @(
   @{ Rid = 'win-x64';     Asset = 'libgnubgapi-win-x64.dll';      File = 'libgnubgapi.dll' },
   @{ Rid = 'linux-x64';   Asset = 'libgnubgapi-linux-x64.so';     File = 'libgnubgapi.so' },
@@ -24,8 +23,7 @@ $targets = @(
   # gthread, libintl, gmp and pcre2 beside the library and rewrites the
   # references to @loader_path, so they only work together. Archive = $true
   # means "extract into the runtime folder" rather than "copy and rename".
-  @{ Rid = 'osx-arm64';   Asset = 'libgnubgapi-osx-arm64.tar.gz'; Archive = $true },
-  @{ Rid = 'osx-x64';     Asset = 'libgnubgapi-osx-x64.tar.gz';   Archive = $true }
+  @{ Rid = 'osx-arm64';   Asset = 'libgnubgapi-osx-arm64.tar.gz'; Archive = $true }
 )
 
 foreach ($target in $targets) {

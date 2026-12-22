@@ -50,14 +50,10 @@ jobs:
           # that has to be pushed off PATH. All of that lives in
           # native/build.sh, not here.
           #
-          # macos-latest is Apple Silicon (3-core M1). Intel Macs are still in
-          # venues and their runner label is suffixed rather than versioned:
-          # macos-15-intel, not the macos-13 that older guides name.
+          # macos-latest is Apple Silicon. Intel Macs are not built for: the
+          # app and every engine pack dropped them.
           - os: macos-latest
             rid: osx-arm64
-            output-name: libgnubgapi.dylib
-          - os: macos-15-intel
-            rid: osx-x64
             output-name: libgnubgapi.dylib
     runs-on: ${{ matrix.os }}
 
@@ -148,16 +144,9 @@ jobs:
           HOMEBREW_NO_AUTO_UPDATE: 1
           HOMEBREW_NO_INSTALL_CLEANUP: 1
         run: |
-          # Homebrew no longer builds bottles for Intel macOS (its Tier 3), so on
-          # macos-15-intel most of these and their build dependencies compile
-          # from source: about 50 minutes where a bottle took seconds. One of
-          # glib's build-only dependencies, python, then fails its `brew link`
-          # step because the runner image already has a framework Python at the
-          # same paths, and `brew install` exits non-zero although every formula
-          # was built and installed (run 50674113143 failed exactly so). Nothing
-          # in this build needs that python on PATH.
-          #
-          # So brew's exit code is not what decides here. What decides is
+          # brew's exit code is not what decides here: a build-only dependency
+          # failing its `brew link` step makes `brew install` exit non-zero
+          # although every formula was built and installed. What decides is
           # whether each formula this build uses is installed, checked one by
           # one, and a missing one fails the job by name.
           FORMULAE="glib gmp pkgconf autoconf automake libtool gettext bison flex"
@@ -225,12 +214,11 @@ jobs:
           # release asset is a single file. tar also preserves the executable bit
           # and, unlike zip, does not need a tool the runner might not have.
           tar -czf release/libgnubgapi-osx-arm64.tar.gz -C artifacts/native-osx-arm64 .
-          tar -czf release/libgnubgapi-osx-x64.tar.gz   -C artifacts/native-osx-x64   .
 
           # A macOS tarball holding only the library means the bundling step did
           # not run or its output was not uploaded — which would publish an
           # engine that cannot load, silently.
-          for arch in arm64 x64; do
+          for arch in arm64; do
             count=$(tar -tzf "release/libgnubgapi-osx-$arch.tar.gz" | grep -c '\.dylib$')
             if [ "$count" -lt 2 ]; then
               echo "::error::libgnubgapi-osx-$arch.tar.gz holds $count dylib(s); the bundled dependencies are missing"
@@ -248,4 +236,3 @@ jobs:
             release/libgnubgapi-linux-x64.so
             release/libgnubgapi-linux-arm64.so
             release/libgnubgapi-osx-arm64.tar.gz
-            release/libgnubgapi-osx-x64.tar.gz
